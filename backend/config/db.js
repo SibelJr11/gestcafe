@@ -11,10 +11,10 @@ const dbConfig = {
 };
 
 const dbConfig2 = {
-   host: "metro.proxy.rlwy.net",
-    user: "root",
-    password: "eIiJTPIrPkbVCSCyCjgufuAWOBzjhqZw",
+   host: "db.fr-roub1.bengt.wasmernet.com",
+    user: "user_a4446b41",
+    password: "pw_5nDADFEgjxp7j8NnDepbRI4o4SY2qreL",
     database: "gestcafe",
-    port: 48596,
+    port: 20184,
 };
 module.exports = myConn(mysql, dbConfig2, "pool"); // Para usar en Express
