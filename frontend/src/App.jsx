@@ -5,6 +5,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 
 function App() {
   return (
+    
     <Router>
       <Routes>
         {/* Rutas Públicas */}
@@ -23,12 +24,7 @@ function App() {
                 {/* Mapea las subrutas dentro de cada ruta principal */}
                 {route.children &&
                   route.children.map((child, childIndex) => (
-                    <Route
-                      key={childIndex}
-                      index={child.index}
-                      path={child.path}
-                      element={child.element}
-                    />
+                    <Route key={childIndex} index={child.index} path={child.path} element={child.element} />
                   ))}
               </Route>
             ))}

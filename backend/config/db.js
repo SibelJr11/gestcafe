@@ -12,8 +12,8 @@ const dbConfig = {
 
 const dbConfig2 = {
    host: "db.fr-roub1.bengt.wasmernet.com",
-    user: "user_a4446b41",
-    password: "pw_5nDADFEgjxp7j8NnDepbRI4o4SY2qreL",
+    user: "user_4bf1ba0d",
+    password: "pw_YaQUmvdGjlNH1LfexDihmdZfPNtnx5Q0",
     database: "gestcafe",
     port: 20184,
 };

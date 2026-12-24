@@ -17,12 +17,8 @@ const SingInForm = () => {
 
   // Esquema de validación con Yup
   const validationSchema = Yup.object({
-    no_identificacion: Yup.string()
-      .required("El usuario es obligatorio *")
-      .matches(/^[0-9]+$/, "Solo se permiten números *"),
-    password: Yup.string()
-      .required("La contraseña es obligatoria *")
-      .min(6, "La contraseña debe tener al menos 6 caracteres *"),
+    no_identificacion: Yup.string().required("El usuario es obligatorio *").matches(/^[0-9]+$/, "Solo se permiten números *"),
+    password: Yup.string().required("La contraseña es obligatoria *").min(6, "La contraseña debe tener al menos 6 caracteres *"),
   });
 
   const togglePasswordVisibility = () => {
@@ -66,10 +62,7 @@ const SingInForm = () => {
                    Ingrese su usuario.
                   </label>
               <Field
-                name="no_identificacion"
-                type="text"
-                placeholder="Usuario"
-                className="input input-bordered w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none bg-gray-50 text-[#1B1B1B]"
+                name="no_identificacion" type="text"placeholder="Usuario"className="input input-bordered w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none bg-gray-50 text-[#1B1B1B]"
               />
               <ErrorMessage
                 name="no_identificacion"
