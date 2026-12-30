@@ -1,20 +1,17 @@
-const mysql = require("mysql2");
-const myConn = require("express-myconnection");
+const mysql = require('mysql2');
+const myConn = require('express-myconnection');
 
-//Configuración de la base de datos local
-const dbConfig = {
-      host: "127.0.0.1",
-      user: "root",
-      password: "",
-      database: "db_backap",
-      port: 3306,
-};
-
-const dbConfig2 = {
-   host: "db.fr-roub1.bengt.wasmernet.com",
-    user: "user_4bf1ba0d",
-    password: "pw_YaQUmvdGjlNH1LfexDihmdZfPNtnx5Q0",
-    database: "gestcafe",
-    port: 20184,
-};
-module.exports = myConn(mysql, dbConfig2, "pool"); // Para usar en Express
+// Las credenciales se suministran fuera del repositorio.
+module.exports = myConn(
+  mysql,
+  {
+    host: process.env.DB_HOST || '127.0.0.1',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'db_backap',
+    connectionLimit: 10,
+    connectTimeout: 10000,
+  },
+  'pool',
+);
