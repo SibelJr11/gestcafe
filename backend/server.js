@@ -1,6 +1,12 @@
+require('dotenv').config({
+  path: require('path').join(__dirname, '.env'),
+});
+
+
 const express = require("express");
 const cors = require("cors");
 const myConn = require("./config/db");
+
 const http = require("http"); // 🔹 Importamos HTTP
 const { Server } = require("socket.io"); // 🔹 Importamos Socket.io
 
