@@ -1,21 +1,14 @@
-import axiosInstance from "./axiosIntance";
+import axiosInstance from './axiosIntance';
 
 export const registrarNuevoEmpleado = async (empleado) => {
-      try {
-            const response = await axiosInstance.post("/api/empleados", empleado);
-            return response.data;
-      } catch (error) {
-            console.error("Hubo un error al guardar el empleado.", error);
-            throw error;
-      }
+  const { data } = await axiosInstance.post('/api/empleados', empleado);
+  return data;
 };
 
 export const getEmpleadosByName = async (valor) => {
-      try {
-            const response = await axiosInstance.get(`/api/empleados/buscar?search=${valor}`);
-            return response.data;
-      } catch (error) {
-            console.error("Hubo un error al recuperar los empleados.", error);
-            throw error;
-      }
+  const { data } = await axiosInstance.get('/api/empleados/buscar', {
+    params: { search: valor },
+  });
+
+  return data;
 };

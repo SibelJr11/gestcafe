@@ -1,32 +1,28 @@
-import React  from 'react'
-import { useSelector } from 'react-redux';
-import { convertirAPesosColombiano } from '../../utils/formatter';
+import { useSelector } from "react-redux";
+import { convertirAPesosColombiano } from "../../utils/formatter";
+import { calcularSalario } from "../../utils/gestionUtils";
 
-const FooterTable = ({empleados}) => {
+const FooterTable = ({ empleados }) => {
+  const precioArroba = useSelector(
+    (state) => state.precioArroba.precio
+  );
 
-   const precioArroba = useSelector((state) => state.precioArroba.precio);
+  const totalKilos = empleados.reduce(
+    (total, empleado) => total + Number(empleado.kilos),
+    0
+  );
 
-    const calcularTotalKilos = () =>{
-      return empleados.reduce((acum, total) => acum + Number(total.kilos), 0);
-    }
-
-   const calcularTotalPagar = () => {
-     const totalKilos = calcularTotalKilos();
-     const valorKilo = precioArroba / 12.5; 
-     return convertirAPesosColombiano(totalKilos * valorKilo);
-   };
+  const totalPagar = calcularSalario(totalKilos, precioArroba);
 
   return (
-    <div className='text-[#3F3F3F] text-md md:text-lg  font-semibold '>
-       <span >
-         Total kilos recolectados: {calcularTotalKilos()}
-        </span><br/>
-        <span>
-          Total a pagar:  {calcularTotalPagar()}
-        </span>
-  
+    <div className="text-[#3F3F3F] text-md md:text-lg font-semibold">
+      <p>Total kilos recolectados: {totalKilos}</p>
+
+      <p>
+        Total a pagar: {convertirAPesosColombiano(totalPagar)}
+      </p>
     </div>
-  )
-}
+  );
+};
 
 export default FooterTable;

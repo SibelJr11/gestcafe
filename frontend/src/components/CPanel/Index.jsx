@@ -91,7 +91,11 @@ const  CPanel = () => {
           
           {/* Columna principal con la tabla */}
           <div className="col-span-4 md:col-span-3 card shadow-xl bg-white p-4 md:p-6">
-            <SearchInput termino={termino} setTermino={setTermino} />
+            <SearchInput
+             termino={termino}
+             setTermino={setTermino}
+             placeholder="Buscar usuario..."
+          />
             <Table allUsuarios={allUsuarios} activarPlanSuscripcion={activarPlanSuscripcion} abrirModalHistorialPagos={abrirModalHistorialPagos} />
           </div>
   

@@ -5,7 +5,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { showErrorAlert, showSuccessAlert } from "../../Alerts/AlertService";
 
-const ModalSemana = ({ hacerVisibleTable }) => {
+const ModalSemana = () => {
   const dispatch = useDispatch();
 
   const validationSchema = Yup.object({

@@ -1,25 +1,18 @@
-
-import React from 'react';
-import SingInForm from '../components/SingInForm';
+import SignInForm from "../components/SignInForm";
 
 const LoginPage = () => {
   return (
-    <div
-      className="h-screen flex items-center justify-center bg-gray-100 bg-cover bg-center relative"
-      style={{
-        backgroundImage:
-          'url("https://static.vecteezy.com/system/resources/thumbnails/052/754/842/small_2x/plantation-of-arabica-bourbon-caturra-and-catuai-coffee-beans-in-guaetmala-photo.jpg")',
-      }}
-      //https://tsmnoticias.com/wp-content/uploads/2022/11/Huila-sigue-liderando-el-ranking-de-la-produccion-cafetera-del-pais-3.jpg
+    <main
+      className="relative min-h-screen flex items-center justify-center bg-gray-100 bg-cover bg-center"
+      style={{backgroundImage: 'url("/images/fondo-cafetal.jpg")'}}
     >
-      {/* Overlay corregido */}
-      <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+      <div
+        className="absolute inset-0 bg-black bg-opacity-50"
+        aria-hidden="true"
+      />
 
-      {/* Contenedor del formulario con relative para que no quede oculto */}
-     
-        <SingInForm />
-     
-    </div>
+       <SignInForm />
+    </main>
   );
 };
 

@@ -1,25 +1,18 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { useSelector } from "react-redux";
-import routes from "./AppRoutes";
+import { Navigate, Outlet } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
-const ProtectedRoute = () => {
-      const auth = useSelector((state) => state.auth);
-      const location = useLocation();
+const ProtectedRoute = ({ allowedRoles }) => {
+  const { usuario, token } = useSelector((state) => state.auth);
 
-      // Si no está autenticado, redirigir al login
-      if (!auth.usuario || !auth.token) {
-            return <Navigate to="/" />;
-      }
+  if (!usuario || !token) {
+    return <Navigate to="/" replace />;
+  }
 
-      // Buscar la ruta actual en la lista de rutas protegidas
-      const currentRoute = routes.find((route) => route.path === location.pathname);
+  if (allowedRoles && !allowedRoles.includes(usuario.rol)) {
+    return <Navigate to="/unauthorized" replace />;
+  }
 
-      // Si la ruta requiere roles específicos y el usuario no tiene uno válido, redirigir
-      if (currentRoute?.role && !currentRoute.role.includes(auth.usuario.rol)) {
-            return <Navigate to="/unauthorized" />;
-      }
-
-      return <Outlet />; // Si tiene acceso, renderiza la ruta
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

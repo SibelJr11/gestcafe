@@ -45,3 +45,16 @@ export const formatearFecha = (fechaISO) => {
       const año = fecha.getFullYear();
       return `${dia}/${mes}/${año}`;
 };
+
+export const formatearNombre = (texto = "") => {
+  if (typeof texto !== "string") return "";
+
+  return texto
+    .trim()
+    .toLocaleLowerCase("es")
+    .replace(
+      /\p{L}+/gu,
+      (palabra) =>
+        palabra[0].toLocaleUpperCase("es") + palabra.slice(1)
+    );
+};

@@ -1,10 +1,14 @@
-import React from 'react'
-import TableGestion from '../components/TableGestion/Index'
+import { Navigate } from "react-router-dom";
+import TableGestion from "../components/TableGestion/Index";
 
 const GestionPage = () => {
-  return (
-    <div><TableGestion/></div>
-  )
-}
+  const idFinca = sessionStorage.getItem("id_finca");
 
-export default GestionPage
+  if (!idFinca) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <TableGestion />;
+};
+
+export default GestionPage;

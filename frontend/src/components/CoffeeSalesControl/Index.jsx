@@ -1,42 +1,50 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import HeaderTable from "./HeaderTable";
-import Table from "./Table";
-import { traerVentas } from "../../api/ventasApi"; // Adjust the import path as necessary
-import ModalVenta from "./Modals/ModalVenta";
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useVentas } from '../../hooks/useVentas';
+import HeaderTable from './HeaderTable';
+import Table from './Table';
+import ModalVenta from './Modals/ModalVenta';
 
-const TableVentas = () => {
+const TableGestionSales = ({ idFinca }) => {
+  const dispatch = useDispatch();
+  const { ventas, cargando, error } = useVentas(idFinca);
+  const [dataVenta, setDataVenta] = useState({});
 
-      const id_finca = sessionStorage.getItem("id_finca");
-      const estado = useSelector((state) => state.estado);
-      const dispatch = useDispatch();
-      const [ventas, setVentas] = useState([]);
-      const [dataVenta, setDataVenta] = useState({});
+  const abrirModalVenta = (venta = {}) => {
+    setDataVenta(venta);
+    document.getElementById('modal_venta').showModal();
+  };
 
-      useEffect(() => {fetchVentas()},[estado]);
+  return (
+    <div className="card shadow-xl bg-white p-4 md:p-6">
+      <HeaderTable abrirModalVenta={abrirModalVenta} />
 
-      const fetchVentas = async () => {
-            try {
-                  const response = await traerVentas(id_finca);
-                  setVentas(response.data);
-            } catch (error) {
-                  console.error("Error al recuperar las ventas:", error);
-            }
-      };
+      <ModalVenta
+        dispatch={dispatch}
+        venta={dataVenta}
+        setDataVenta={setDataVenta}
+      />
 
-      const abrirModalVenta = (venta) => {
-            setDataVenta(venta);
-            console.log(venta)
-            document.getElementById("modal_venta").showModal();
-          };
+      {error && (
+        <p className="text-red-500" role="alert">{error}</p>
+      )}
 
-      return (
-            <div className="card w-auto shadow-xl  bg-white p-4 md:p-6">
-                  <HeaderTable/>
-                  <ModalVenta dispatch={dispatch} venta={dataVenta} setDataVenta={setDataVenta}/>
-                  <Table ventas={ventas} abrirModalVenta={abrirModalVenta}/>            
-            </div>
-      );
+      {cargando ? (
+       <p className="text-center p-6 text-gray-500" role="status">
+  Cargando ventas...
+</p>
+      ) : ventas.length > 0 ? (
+        <Table
+          ventas={ventas}
+          abrirModalVenta={abrirModalVenta}
+        />
+      ) : !error && (
+        <p className="text-center p-6 text-gray-500">
+          No hay ventas registradas.
+        </p>
+      )}
+    </div>
+  );
 };
 
-export default TableVentas;
+export default TableGestionSales;
